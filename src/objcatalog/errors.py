@@ -30,5 +30,5 @@ class UnsupportedVersionError(CatalogError):
 class CorruptedFileError(CatalogError):
     """ Ошибка поврежденного файла
     """
-    def __init__(self, message: str = "На фход подан сломанный файл"):
+    def __init__(self, message: str = "На вход подан сломанный файл"):
             super().__init__(message)
