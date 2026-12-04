@@ -53,4 +53,4 @@ class Catalog:
         return item_id in self._items.keys()
 
     def _replace_all(self, items: dict[str, Route]) -> None:
-        pass
+        self._items = dict(items)
