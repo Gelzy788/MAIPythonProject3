@@ -137,3 +137,46 @@ def test_readded_route_goes_to_the_end(catalog):
     catalog.remove("R-1")
     catalog.add(route)
     assert [route.id for route in catalog] == ["R-2", "R-3", "R-1"]
+
+
+class NoScanDict(dict):
+    def __iter__(self):
+        raise AssertionError("перебор всего словаря")
+
+    def values(self):
+        raise AssertionError("перебор всего словаря")
+
+    def items(self):
+        raise AssertionError("перебор всего словаря")
+
+
+def test_get_contains_remove_do_not_scan_catalog(catalog):
+    catalog._items = NoScanDict(catalog._items)
+    assert catalog.get("R-2").id == "R-2"
+    assert "R-2" in catalog
+    assert "R-404" not in catalog
+    with pytest.raises(ItemNotFoundError):
+        catalog.get("R-404")
+    catalog.remove("R-2")
+    assert "R-2" not in catalog
+
+
+def test_remove_updates_category_search(catalog):
+    catalog.remove("R-1")
+    assert [route.id for route in catalog.find_by_category(TransportType.BUS)] == ["R-3"]
+
+
+def test_remove_updates_name_search(catalog):
+    catalog.remove("R-1")
+    assert catalog.find_by_name("Сокол — Аэропорт") == []
+
+
+def test_remove_updates_iteration(catalog):
+    catalog.remove("R-2")
+    assert [route.id for route in catalog] == ["R-1", "R-3"]
+
+
+def test_failed_remove_keeps_order(catalog):
+    with pytest.raises(ItemNotFoundError):
+        catalog.remove("R-404")
+    assert [route.id for route in catalog] == ["R-1", "R-2", "R-3"]
