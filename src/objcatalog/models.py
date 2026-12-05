@@ -8,6 +8,10 @@ from .errors import InvalidItemError
 class TransportType(StrEnum):
     BUS = "bus"
     TRAM = "tram"
+    TRAIN = "train"
+    SUBWAY = "subway"
+    TROLLEY = "trolley"
+    FERRY = "ferry"
 
 
 @dataclass(frozen=True)
