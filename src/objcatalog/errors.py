@@ -32,3 +32,6 @@ class CorruptedFileError(CatalogError):
     """
     def __init__(self, message: str = "На вход подан сломанный файл"):
             super().__init__(message)
+
+class ExitMenu(Exception):
+    pass
